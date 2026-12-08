@@ -36,7 +36,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "backend",
     label: "Backend",
-    description: "The core of the day job: services, APIs and the frameworks around them.",
+    description: "The core of the day job: languages, frameworks, APIs and architecture.",
     icon: "Server",
     order: 1,
   },
@@ -50,37 +50,52 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "caching",
     label: "Caching",
-    description: "Distributed and in-process caching for read-heavy, high-throughput paths.",
+    description: "Caching for read-heavy configuration and reference data.",
     icon: "Zap",
     order: 3,
   },
   {
     id: "security",
     label: "Security",
-    description: "Authentication and authorisation for service-to-service and user traffic.",
+    description: "Authentication for service-to-service and user traffic.",
     icon: "ShieldCheck",
     order: 4,
   },
   {
-    id: "devops",
-    label: "DevOps",
-    description: "Packaging and running services.",
-    icon: "Container",
+    id: "testing",
+    label: "Testing",
+    description: "Unit, slice, contract and integration testing of Spring applications.",
+    icon: "FlaskConical",
     order: 5,
   },
   {
-    id: "testing",
-    label: "Testing",
-    description: "Unit, slice and integration testing of Spring applications.",
-    icon: "FlaskConical",
+    id: "tooling",
+    label: "Observability & Tools",
+    description: "Metrics, tracing, code quality and the everyday workflow.",
+    icon: "Activity",
     order: 6,
   },
   {
-    id: "tooling",
-    label: "Monitoring & Tools",
-    description: "Observability, code quality and the everyday workflow.",
-    icon: "Activity",
+    id: "devops",
+    label: "DevOps",
+    description:
+      "Where the services run. Kubernetes on AWS EKS is managed by the platform team; I deploy onto it.",
+    icon: "Container",
     order: 7,
+  },
+  {
+    id: "ai",
+    label: "AI Tools",
+    description: "AI-assisted coding, refactoring, testing and code review.",
+    icon: "Sparkles",
+    order: 8,
+  },
+  {
+    id: "domain",
+    label: "Domain",
+    description: "India's RBI-regulated Account Aggregator ecosystem.",
+    icon: "Layers",
+    order: 9,
   },
 ];
 
@@ -88,55 +103,78 @@ export const skills: Skill[] = [
   /* ----- Backend ------------------------------------------------- */
   {
     id: "java",
-    name: "Java",
+    name: "Java 21",
     category: "backend",
-    description: "Primary language since 2022.",
+    description: "Primary language since 2022; AAConnect runs on Java 21.",
     usedInProduction: true,
     order: 1,
   },
+  { id: "core-java", name: "Core Java", category: "backend", usedInProduction: true, order: 2 },
   {
     id: "spring-boot",
     name: "Spring Boot",
     category: "backend",
-    description: "Microservices handling consent and financial-information flows.",
+    description: "Production services handling 6M+ requests a month.",
     usedInProduction: true,
-    order: 2,
+    order: 3,
+  },
+  { id: "spring-mvc", name: "Spring MVC", category: "backend", usedInProduction: true, order: 4 },
+  {
+    id: "spring-data-jpa",
+    name: "Spring Data JPA",
+    category: "backend",
+    description: "Data layer moved from jOOQ to 32 JPA entities and repositories.",
+    usedInProduction: true,
+    order: 5,
+  },
+  { id: "hibernate", name: "Hibernate", category: "backend", usedInProduction: true, order: 6 },
+  {
+    id: "spring-retry",
+    name: "Spring Retry",
+    category: "backend",
+    description: "Backed-off retries across 5 AA clients: 4 retry-exhausted calls in 6.5M.",
+    usedInProduction: true,
+    order: 7,
   },
   {
     id: "rest-apis",
     name: "REST APIs",
     category: "backend",
-    description: "Consent management and financial information exchange endpoints.",
+    description: "50 endpoints for consent management and FI exchange.",
     usedInProduction: true,
-    order: 3,
+    order: 8,
   },
   {
     id: "microservices",
     name: "Microservices",
     category: "backend",
-    description: "Independently deployed services behind a shared gateway.",
     usedInProduction: true,
-    order: 4,
+    order: 9,
   },
+  { id: "openapi", name: "OpenAPI / Swagger", category: "backend", usedInProduction: true, order: 10 },
   {
-    id: "hibernate",
-    name: "Hibernate",
+    id: "json-schema",
+    name: "JSON Schema",
     category: "backend",
-    order: 5,
-  },
-  {
-    id: "jpa",
-    name: "JPA",
-    category: "backend",
-    order: 6,
-  },
-  {
-    id: "spring-retry",
-    name: "Spring Retry",
-    category: "backend",
-    description: "Bounded, backed-off retries against external providers.",
+    description: "22 schema contracts validating partner callbacks.",
     usedInProduction: true,
-    order: 7,
+    order: 11,
+  },
+  {
+    id: "idempotency",
+    name: "Idempotency",
+    category: "backend",
+    description: "Database guard that blocked 511 duplicate callbacks in 30 days.",
+    usedInProduction: true,
+    order: 12,
+  },
+  {
+    id: "multi-tenancy",
+    name: "Multi-Tenancy",
+    category: "backend",
+    description: "Tenant routing over 3 production databases.",
+    usedInProduction: true,
+    order: 13,
   },
   {
     id: "kafka",
@@ -144,8 +182,8 @@ export const skills: Skill[] = [
     category: "backend",
     // Deliberately no production marker: Kafka is used in my own projects, not
     // in the day job, and the marker means something specific.
-    description: "Outbox-driven pipelines in FinSight and the notification service.",
-    order: 8,
+    description: "Independent projects only: outbox-driven pipelines in FinSight and the notification service.",
+    order: 14,
   },
 
   /* ----- Databases ------------------------------------------------ */
@@ -157,13 +195,14 @@ export const skills: Skill[] = [
     usedInProduction: true,
     order: 1,
   },
+  { id: "sql", name: "SQL", category: "databases", usedInProduction: true, order: 2 },
   {
     id: "jooq",
     name: "jOOQ",
     category: "databases",
-    description: "Type-safe SQL where the query matters more than the mapping.",
+    description: "Type-safe SQL; AAConnect's original data layer.",
     usedInProduction: true,
-    order: 2,
+    order: 3,
   },
   {
     id: "flyway",
@@ -171,7 +210,7 @@ export const skills: Skill[] = [
     category: "databases",
     description: "Versioned migrations as the authoritative schema.",
     usedInProduction: true,
-    order: 3,
+    order: 4,
   },
 
   /* ----- Caching -------------------------------------------------- */
@@ -179,17 +218,9 @@ export const skills: Skill[] = [
     id: "redis",
     name: "Redis",
     category: "caching",
-    description: "Read-through caching and short-lived state.",
+    description: "Caching for common configuration data.",
     usedInProduction: true,
     order: 1,
-  },
-  {
-    id: "hazelcast",
-    name: "Hazelcast",
-    category: "caching",
-    description: "Distributed cache shared across service replicas.",
-    usedInProduction: true,
-    order: 2,
   },
   {
     id: "spring-cache",
@@ -197,34 +228,18 @@ export const skills: Skill[] = [
     category: "caching",
     description: "Declarative caching over the provider of the day.",
     usedInProduction: true,
-    order: 3,
+    order: 2,
   },
 
   /* ----- Security -------------------------------------------------- */
   { id: "jwt", name: "JWT", category: "security", order: 1 },
-  { id: "oauth2", name: "OAuth2", category: "security", order: 2 },
-
-  /* ----- DevOps ---------------------------------------------------- */
-  {
-    id: "docker",
-    name: "Docker",
-    category: "devops",
-    description: "Service images and local dependency stacks.",
-    order: 1,
-  },
-  {
-    id: "kubernetes",
-    name: "Kubernetes",
-    category: "devops",
-    description: "Deployment and scaling of backend services.",
-    order: 2,
-  },
 
   /* ----- Testing --------------------------------------------------- */
   {
     id: "junit",
-    name: "JUnit",
+    name: "JUnit 5",
     category: "testing",
+    description: "113 of AAConnect's 127 test classes.",
     usedInProduction: true,
     order: 1,
   },
@@ -232,7 +247,7 @@ export const skills: Skill[] = [
     id: "mockito",
     name: "Mockito",
     category: "testing",
-    description: "Mocking external provider APIs so builds don't depend on them.",
+    description: "Mocking partner APIs so builds don't depend on them.",
     usedInProduction: true,
     order: 2,
   },
@@ -251,19 +266,81 @@ export const skills: Skill[] = [
     usedInProduction: true,
     order: 4,
   },
+  {
+    id: "testcontainers",
+    name: "Testcontainers",
+    category: "testing",
+    description: "Integration tests for the re-architected data layer.",
+    usedInProduction: true,
+    order: 5,
+  },
 
-  /* ----- Monitoring & Tools ----------------------------------------- */
+  /* ----- Observability & Tools --------------------------------------- */
   {
     id: "elastic-apm",
     name: "Elastic APM",
     category: "tooling",
-    description: "Distributed tracing used to shorten issue diagnosis.",
+    description: "Tracing across 4 environments.",
     usedInProduction: true,
     order: 1,
   },
-  { id: "sonarqube", name: "SonarQube", category: "tooling", order: 2 },
-  { id: "git", name: "Git", category: "tooling", order: 3 },
-  { id: "bitbucket", name: "Bitbucket", category: "tooling", order: 4 },
-  { id: "gitlab", name: "GitLab", category: "tooling", order: 5 },
-  { id: "postman", name: "Postman", category: "tooling", order: 6 },
+  {
+    id: "prometheus",
+    name: "Prometheus",
+    category: "tooling",
+    description: "Latency, throughput and error metrics.",
+    usedInProduction: true,
+    order: 2,
+  },
+  { id: "sonarqube", name: "SonarQube", category: "tooling", order: 3 },
+  { id: "git", name: "Git", category: "tooling", order: 4 },
+  { id: "gitlab-ci", name: "GitLab CI (SAST)", category: "tooling", order: 5 },
+
+  /* ----- DevOps ----------------------------------------------------
+     Basic exposure only. The services are deployed on AWS EKS, which the
+     platform team manages — these are context, not hands-on strengths, so
+     neither carries the production marker. */
+  {
+    id: "docker",
+    name: "Docker",
+    category: "devops",
+    description: "Basic exposure, working alongside the platform team.",
+    order: 1,
+  },
+  {
+    id: "kubernetes",
+    name: "Kubernetes (AWS EKS)",
+    category: "devops",
+    description: "Deployed on: EKS is managed by the platform team.",
+    order: 2,
+  },
+
+  /* ----- AI Tools --------------------------------------------------- */
+  {
+    id: "claude-code",
+    name: "Claude Code",
+    category: "ai",
+    description: "Daily, for refactoring, tests and code review; this site was built with it.",
+    order: 1,
+  },
+  { id: "claude", name: "Claude", category: "ai", order: 2 },
+  { id: "chatgpt", name: "ChatGPT", category: "ai", order: 3 },
+
+  /* ----- Domain ------------------------------------------------------ */
+  {
+    id: "account-aggregator",
+    name: "Account Aggregator (RBI Master Direction)",
+    category: "domain",
+    usedInProduction: true,
+    order: 1,
+  },
+  { id: "consent-management", name: "Consent Management", category: "domain", usedInProduction: true, order: 2 },
+  { id: "fiu-fip", name: "FIU / FIP Data Flows", category: "domain", usedInProduction: true, order: 3 },
+  {
+    id: "data-privacy",
+    name: "Data Privacy & Encryption",
+    category: "domain",
+    usedInProduction: true,
+    order: 4,
+  },
 ];

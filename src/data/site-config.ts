@@ -25,22 +25,22 @@ const FALLBACK_SITE_URL = "https://bhavesh-bokde-portfolio.vercel.app";
 export const siteConfig: SiteConfig = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? FALLBACK_SITE_URL,
 
-  title: "Bhavesh Bokde — Java Backend Engineer",
+  title: "Bhavesh Bokde — Java Backend Engineer | Java 21 · Spring Boot · REST APIs · PostgreSQL",
   description:
-    "Java backend engineer in Pune building Spring Boot microservices for India's " +
-    "Account Aggregator ecosystem — REST APIs, consent and financial data exchange, " +
-    "PostgreSQL, Redis and production reliability.",
+    "Java Backend Engineer in Pune with 4+ years building production Spring Boot services. " +
+    "Co-owner of an RBI-regulated Account Aggregator platform handling 6M+ requests a month " +
+    "at 99.99%+ success, with 10 Account Aggregators integrated.",
   keywords: [
     "Bhavesh Bokde",
     "Java Backend Engineer",
+    "Java 21",
     "Spring Boot",
+    "REST APIs",
+    "PostgreSQL",
     "Microservices",
-    "REST API",
     "Account Aggregator",
     "Fintech Backend",
-    "PostgreSQL",
-    "Redis",
-    "Hazelcast",
+    "Spring Data JPA",
     "Pune",
   ],
   locale: "en_IN",

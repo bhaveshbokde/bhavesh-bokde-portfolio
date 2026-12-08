@@ -41,10 +41,11 @@ import type { Project } from "./types";
  *
  * ## A note on the figures
  *
- * Every number in `metrics` is a measurement taken from the project's own
- * tooling (JaCoCo, the Maven Surefire run) and carries its `source`. There are
- * no invented throughput, latency, user-count or revenue numbers anywhere on
- * this site.
+ * Every number in an independent project's `metrics` is a measurement taken
+ * from the project's own tooling (JaCoCo, the Maven Surefire run) and carries
+ * its `source`. The AAConnect figures (traffic, success rate, endpoints,
+ * commits) are the ones stated in the resume and nothing beyond them. There
+ * are no invented throughput, latency, user-count or revenue numbers.
  */
 export const projects: Project[] = [
   /* ================================================================== */
@@ -59,8 +60,9 @@ export const projects: Project[] = [
     featured: true,
     accent: "violet",
     summary:
-      "An Account Aggregator gateway connecting lending applications to India's RBI-regulated " +
-      "AA ecosystem, so a lender integrates once instead of once per data source.",
+      "An RBI-regulated Account Aggregator platform on Java 21 and Spring Boot, handling 6M+ " +
+      "requests a month at 99.99%+ success across 10 integrated Account Aggregators — so a " +
+      "lender integrates once instead of once per data source.",
 
     problem:
       "A lender assessing an applicant needs bank statements and other financial records. The " +
@@ -75,41 +77,43 @@ export const projects: Project[] = [
       "coherent API.",
 
     stack: [
-      "Java",
+      "Java 21",
       "Spring Boot",
       "REST APIs",
-      "Microservices",
       "PostgreSQL",
       "jOOQ",
+      "Spring Data JPA",
       "Flyway",
       "Redis",
-      "Hazelcast",
       "Spring Retry",
-      "JUnit",
+      "JSON Schema",
+      "JUnit 5",
       "Mockito",
       "MockMvc",
+      "Testcontainers",
       "Elastic APM",
-      "Docker",
-      "Kubernetes",
+      "Prometheus",
+      "Kubernetes (AWS EKS)",
     ],
 
     confidentialityNote:
-      "AAConnect is a professional project owned by Lentra AI, and I am one engineer on the " +
-      "team that builds it. Nothing on this page is proprietary: there is no source code, no " +
+      "AAConnect is a professional project owned by Lentra AI, which I co-own with one " +
+      "colleague. Beyond the headline figures stated in my resume, nothing on this page is " +
+      "proprietary: there is no source code, no " +
       "internal endpoint, no repository link, no customer or consent data, and no confidential " +
       "architecture. The description stays at the level of the publicly documented Account " +
       "Aggregator framework, and the diagram uses generic components with synthetic example " +
       "values. Where a detail is internal, it is left out rather than blurred.",
 
     features: [
-      "REST APIs for consent creation, status and lifecycle handling.",
-      "Financial information request and fetch flows against consented data.",
-      "Adapters for multiple Account Aggregators behind one internal interface.",
-      "Integrations with Financial Information Providers for sourcing records.",
-      "Asynchronous callback handling with polling as a fallback.",
-      "Bounded, idempotent retry handling for transient provider failures.",
-      "Request validation, consistent error contracts and structured logging.",
-      "Distributed caching for repeated reference lookups.",
+      "50 REST endpoints for consent management and secure FI exchange.",
+      "Consent and FI lifecycle: consent, status check, FI request and async callbacks.",
+      "10 Account Aggregators behind a configuration-driven abstraction, onboarded without code changes.",
+      "Multi-tenant routing over 3 production databases.",
+      "Database idempotency guard and 22 JSON-schema contracts on partner callbacks.",
+      "Spring Retry backoff across 5 AA clients for transient partner failures.",
+      "Redis caching for common configuration data.",
+      "Elastic APM and Prometheus instrumentation across 4 environments.",
     ],
 
     links: [
@@ -124,7 +128,7 @@ export const projects: Project[] = [
     previewAlt:
       "Generic high-level architecture diagram: client applications call an Account Aggregator " +
       "gateway, which uses consent and financial-information services, adapters to several " +
-      "Account Aggregators, and a datastore plus distributed cache.",
+      "Account Aggregators, and a datastore plus a Redis cache.",
     // Swaps the static image for the explorable diagram wherever there is room
     // to operate it. The static SVG above is still used on the project card.
     interactiveArchitecture: true,
@@ -159,9 +163,9 @@ export const projects: Project[] = [
             "sits behind an adapter implementing a common internal interface — so onboarding " +
             "another one is a new adapter rather than a change to the calling code.",
           "Consent and request state live in PostgreSQL, because this is state that has to " +
-            "survive a restart and be auditable afterwards. Reference data that is read far " +
-            "more often than it changes is cached, with a distributed cache so that every " +
-            "replica sees the same entry rather than each warming its own copy. Data arrives " +
+            "survive a restart and be auditable afterwards; tenants are routed across 3 " +
+            "production databases. Common configuration data, read far more often than it " +
+            "changes, is cached in Redis. Data arrives " +
             "from the ecosystem asynchronously, so the platform both accepts callbacks and " +
             "can reconcile by polling when a callback does not arrive.",
           "The diagram above is deliberately generic. It shows the component roles and the " +
@@ -173,34 +177,35 @@ export const projects: Project[] = [
         id: "role",
         heading: "My role and contributions",
         body: [
-          "I am a backend engineer on the team that builds and runs the platform; I did not " +
-            "build it alone and this page does not claim otherwise. My work has concentrated " +
-            "on the service layer and the integration boundaries.",
+          "I took over AAConnect, built it almost from scratch, and have co-owned it with one " +
+            "colleague since December 2022 — from design and code through to production " +
+            "support. That work earned a Spot Award.",
         ],
         bullets: [
-          "End-to-end development of Spring Boot microservices handling financial data requests — API design through to production support.",
-          "REST APIs for consent management and for financial information request and status flows.",
-          "Integration work against multiple Account Aggregators and Financial Information Providers, including the adapter layer that keeps their differences out of the business logic.",
-          "Observability improvements using Elastic APM; the resulting reduction in issue diagnosis time is reported in my resume as approximately 30%.",
-          "Logging, exception handling and API response consistency — so that a failure says what failed, and two endpoints fail the same way.",
-          "Distributed caching with Hazelcast on repeated lookups.",
-          "Performance and reliability work in high-throughput services.",
-          "Unit and integration tests with JUnit, SpringBootTest, MockMvc and Mockito, mocking external providers so the build does not depend on their uptime.",
+          "Own the consent and FI lifecycle — consent, status check, FI request and async callbacks — which carries ~55% of traffic.",
+          "Integrated 10 Account Aggregators behind a configuration-driven abstraction, so onboarding another is configuration rather than code.",
+          "Kept retry-exhausted partner calls to just 4 in 6.5M requests over 30 days, using Spring Retry backoff across 5 AA clients.",
+          "Blocked 511 duplicate AA callbacks in 30 days with a database idempotency guard and 22 JSON-schema contracts.",
+          "Built 50 REST endpoints for consent management and secure FI exchange, with multi-tenant routing over 3 production databases.",
+          "Instrumented Elastic APM and Prometheus across 4 environments for latency, throughput and error visibility.",
+          "Wrote 113 of the project's 127 test classes (JUnit 5, Mockito), including an AA Interoperability 1.0 contract suite.",
+          "480+ merged PRs and 1,100+ commits across 560+ Java files.",
         ],
       },
       {
         id: "technologies",
         heading: "Technologies, and why they fit",
         bullets: [
-          "Java and Spring Boot — the ecosystem's defaults for this kind of service, and the reason a new engineer can read the code on day one. Spring's declarative transactions, validation and scheduling cover most of what an integration service needs without hand-rolled infrastructure.",
+          "Java 21 and Spring Boot — the ecosystem's defaults for this kind of service, and the reason a new engineer can read the code on day one. Spring's declarative transactions, validation and scheduling cover most of what an integration service needs without hand-rolled infrastructure.",
           "PostgreSQL — consent and request state is relational, must survive restarts and has to be queryable for support. Transactional guarantees here are the difference between an auditable record and a guess.",
-          "jOOQ — for the queries where the SQL itself is the design and an ORM would obscure it, with compile-time checking against the schema rather than string concatenation.",
+          "jOOQ, then Spring Data JPA — jOOQ gave compile-time-checked SQL; the re-architecture moved the data layer to Spring Data JPA to standardise persistence.",
           "Flyway — versioned migrations as the authoritative schema, so every environment reaches the same shape by the same path.",
-          "Redis and Hazelcast — caching for read-heavy reference data. A distributed cache matters once there is more than one replica: otherwise each instance keeps its own answer and they drift.",
-          "Spring Retry — transient provider failures are normal in this ecosystem, so retries are explicit, bounded and backed off rather than left to the caller.",
-          "JUnit, Mockito, SpringBootTest and MockMvc — external systems are mocked so correctness is tested without a network, and controller contracts are exercised without starting a server.",
-          "Elastic APM — distributed tracing across service hops, which is what turns 'the request failed somewhere' into a span with a name.",
-          "Docker and Kubernetes — packaging and running services, with scaling handled by replica count rather than by bigger machines.",
+          "Redis — caching for common configuration data that is read far more often than it changes.",
+          "Spring Retry — transient partner failures are normal in this ecosystem, so retries are explicit, bounded and backed off rather than left to the caller.",
+          "JSON Schema — 22 contracts validating what partners send before it reaches business logic.",
+          "JUnit 5, Mockito, SpringBootTest, MockMvc and Testcontainers — external systems are mocked so correctness is tested without a network, controller contracts are exercised without starting a server, and the data layer is tested against a real database.",
+          "Elastic APM and Prometheus — tracing across service hops plus metrics for latency, throughput and errors, which is what turns 'the request failed somewhere' into a span with a name.",
+          "Kubernetes on AWS EKS — the platform runs there with autoscaling for a 20x daily traffic swing. The cluster is managed by the platform team; I deploy onto it.",
         ],
       },
       {
@@ -211,7 +216,7 @@ export const projects: Project[] = [
             "control the systems it depends on.",
         ],
         bullets: [
-          "Heterogeneous providers. Several Account Aggregators, each with its own behaviour and error vocabulary, have to present one contract to the caller. The adapter layer is where that normalisation happens, so a provider quirk stays in one file instead of spreading through the service.",
+          "Heterogeneous providers. Ten Account Aggregators, each with its own behaviour and error vocabulary, have to present one contract to the caller. The adapter layer is where that normalisation happens, so a provider quirk stays in one file instead of spreading through the service.",
           "Asynchronous delivery. Data does not come back on the same call that asked for it. That means correlating a later callback with the original request, and reconciling when the callback never arrives rather than leaving a request in limbo.",
           "Retries that must not duplicate. A retry is only safe if repeating it is harmless, so retry handling and idempotency are designed together — bounded attempts, backoff, and a path that produces the same outcome the second time.",
           "Consent lifecycle. A consent is time-bound and revocable, so 'is this request still allowed?' is a question with a changing answer. The state transitions have to be explicit, not implied.",
@@ -225,28 +230,38 @@ export const projects: Project[] = [
         bullets: [
           "External providers are mocked with Mockito, so the test suite exercises our logic and never depends on a third party being up — a dependency outage is an incident, not a red build.",
           "Controller contracts are tested with MockMvc and service wiring with SpringBootTest, which catches the configuration mistakes that unit tests structurally cannot see.",
-          "Elastic APM gives traces across service boundaries; the work I did there was aimed squarely at shortening the gap between 'something is wrong' and 'this is the call that failed'.",
+          "Elastic APM and Prometheus, instrumented across 4 environments, give traces and metrics across service boundaries — shortening the gap between 'something is wrong' and 'this is the call that failed'.",
           "Structured logging with correlation through a request's lifecycle, because an integration flow spans several hops and a log line without that thread is close to useless.",
           "A consistent error contract: the same failure shape across endpoints, with enough detail to act on and nothing sensitive in the payload.",
-          "Caching on repeated lookups, and targeted optimisation in high-throughput paths, measured against the service's own metrics rather than assumed.",
+          "A contract test suite for AA Interoperability 1.0, so a change that breaks the ecosystem contract fails in CI rather than with a partner.",
         ],
       },
       {
         id: "outcomes",
         heading: "Outcomes and engineering lessons",
         body: [
-          "The honest version of outcomes: the platform runs in production and serves lending " +
-            "applications, and the improvement I can point to specifically is the observability " +
-            "work — my resume reports roughly a 30% reduction in issue diagnosis time following " +
-            "the Elastic APM rollout. Throughput, latency and volume figures are not published " +
-            "here, because they are the employer's numbers and not mine to disclose.",
+          "The platform handles 6M+ requests a month at 99.99%+ success, with 10 Account " +
+            "Aggregators integrated. Over 30 days, only 4 of 6.5M partner calls exhausted their " +
+            "retries, and 511 duplicate callbacks were stopped before they did any harm. These " +
+            "are the figures stated in my resume; nothing beyond them is published here.",
         ],
         bullets: [
-          "Observability is a feature, and it pays for itself first. Tracing changed how quickly a problem could be located more than any single code change did.",
+          "Observability is a feature, and it pays for itself first. Tracing and metrics changed how quickly a problem could be located more than any single code change did.",
           "An adapter boundary is cheap to add early and expensive to retrofit. Keeping provider differences in one layer is what made onboarding another provider a bounded task.",
           "Retries without idempotency are a way of turning one problem into several. The two have to be designed at the same time.",
           "Consistent error handling is an interface decision, not a tidiness one — callers build logic on the shape of your failures.",
           "Mocking external systems in tests is what lets a team keep shipping on a day when a provider is down.",
+        ],
+      },
+      {
+        id: "rearchitecture",
+        heading: "Re-architecture: jOOQ to Spring Data JPA",
+        body: [
+          "A second project on the same platform (Maven, Spring Boot 3.4, Spring Data JPA, " +
+            "Flyway, Testcontainers). It standardised persistence by moving the data layer from " +
+            "jOOQ to Spring Data JPA — 32 entities and repositories — with Flyway schema " +
+            "versioning and Testcontainers integration tests. I authored ~67% of the new " +
+            "data-layer code (131 commits).",
         ],
       },
     ],

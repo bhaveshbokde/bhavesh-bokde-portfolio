@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" width="1000" height="625" role="img" aria-label="High-level AAConnect architecture: client applications call a gateway API, which uses consent and financial-information services, provider adapters to multiple Account Aggregators, and PostgreSQL plus a distributed cache.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 625" width="1000" height="625" role="img" aria-label="High-level AAConnect architecture: client applications call a gateway API, which uses consent and financial-information services, provider adapters to multiple Account Aggregators, and PostgreSQL plus a Redis cache.">
   <title>AAConnect — high-level architecture</title>
   <desc>Generic component roles only. No internal topology, service names, endpoints or security controls are depicted. All values shown are synthetic.</desc>
 
@@ -115,9 +115,9 @@
   </g>
   <g>
     <rect x="505" y="444" width="195" height="74" rx="12" fill="#141821" stroke="#2a3140"/>
-    <text x="523" y="469" fill="#c6cedf" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Distributed cache</text>
-    <text x="523" y="487" fill="#68728a" font-family="ui-monospace, monospace" font-size="10">Hazelcast · Redis</text>
-    <text x="523" y="504" fill="#68728a" font-family="ui-monospace, monospace" font-size="10">shared across replicas</text>
+    <text x="523" y="469" fill="#c6cedf" font-family="system-ui, sans-serif" font-size="13" font-weight="600">Cache</text>
+    <text x="523" y="487" fill="#68728a" font-family="ui-monospace, monospace" font-size="10">Redis</text>
+    <text x="523" y="504" fill="#68728a" font-family="ui-monospace, monospace" font-size="10">common config data</text>
   </g>
 
   <!-- ============ ecosystem ============ -->

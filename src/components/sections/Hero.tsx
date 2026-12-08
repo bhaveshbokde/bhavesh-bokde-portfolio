@@ -28,9 +28,9 @@ import { Choreo, ChoreoItem } from "@/components/ui/Choreography";
  * server and client. Only the entrance choreography and the visual are client
  * components.
  *
- * Nothing here is a fabricated statistic: no project counts, no client logos,
- * no uptime figures, no testimonials. There is no honest version of those for
- * an engineer four years in, and a recruiter who checked would find out.
+ * Nothing here is a fabricated statistic. The stats row shows only the
+ * figures stated verbatim in the resume (`profile.stats`); there are no client
+ * logos and no testimonials.
  */
 export function Hero() {
   const summary = getSummary();
@@ -69,7 +69,7 @@ export function Hero() {
                   />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-jade-400" />
                 </span>
-                Senior Associate Software Engineer · Lentra AI
+                Senior Associate – Product Engineering · Lentra AI
               </p>
             </ChoreoItem>
 
@@ -102,6 +102,29 @@ export function Hero() {
             >
               {summary}
             </ChoreoItem>
+
+            {/* ───────────── headline figures ─────────────
+                Straight from the resume. A <dl> so each figure is read with
+                its label rather than as a bare number. */}
+            {profile.stats && profile.stats.length > 0 && (
+              <ChoreoItem>
+                <dl className="mt-8 grid max-w-[640px] grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+                  {profile.stats.map((stat) => (
+                    <div
+                      key={stat.label}
+                      className="flex flex-col-reverse rounded-control border border-ink-600/70 border-l-azure-400/70 bg-ink-850/50 px-3 py-2.5 backdrop-blur-sm"
+                    >
+                      <dt className="mt-1 text-[0.6875rem] leading-tight text-mist-500">
+                        {stat.label}
+                      </dt>
+                      <dd className="font-display text-lg leading-none font-semibold whitespace-nowrap text-mist-50">
+                        {stat.value}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </ChoreoItem>
+            )}
 
             <ChoreoItem>
               <TechMarquee items={profile.heroTechnologies ?? []} />

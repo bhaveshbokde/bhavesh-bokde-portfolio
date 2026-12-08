@@ -15,7 +15,15 @@ describe("Hero", () => {
   it("renders the summary with the years placeholder resolved", () => {
     render(<Hero />);
     expect(screen.queryByText(/\{\{years\}\}/)).not.toBeInTheDocument();
-    expect(screen.getByText(/years of experience/i)).toBeInTheDocument();
+    expect(screen.getByText(/with \d+(\.5)?\+ years building/i)).toBeInTheDocument();
+  });
+
+  it("shows every resume headline figure in the stats row", () => {
+    render(<Hero />);
+    for (const stat of profile.stats ?? []) {
+      expect(screen.getByText(stat.value)).toBeInTheDocument();
+      expect(screen.getByText(stat.label)).toBeInTheDocument();
+    }
   });
 
   it("offers the three calls to action the brief asks for", () => {

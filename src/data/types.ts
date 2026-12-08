@@ -82,6 +82,19 @@ export interface Profile {
 
   /** Short, factual statements shown as a strip under the About copy. */
   facts?: Fact[];
+
+  /**
+   * Headline figures shown as a row in the hero. Each one must be stated in
+   * the resume word for word — nothing here is computed or estimated.
+   */
+  stats?: Stat[];
+}
+
+export interface Stat {
+  /** The figure itself, e.g. "6M+". */
+  value: string;
+  /** What it counts, e.g. "Requests / Month". */
+  label: string;
 }
 
 export interface Fact extends Listable {
